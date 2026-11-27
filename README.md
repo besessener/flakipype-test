@@ -17,6 +17,8 @@ case's passes.
 | Random order | `test` › Run the report tests | `test_the_report_lists_failures` reads the report file that the other test writes; unlucky runs run the tests in reverse order | `flaky_test` | yes: the test writes its own report |
 | Network | `fixtures` › Download the test fixtures from the mirror | `scripts/download-fixtures.sh` downloads without a retry; the mirror answers 503 once on unlucky runs | `flaky_infrastructure` | yes: `curl --retry 3 --retry-all-errors` |
 | Real bug | `test` › Run the price tests | The commit "Round prices down to whole cents" truncates instead of rounding: 2027 instead of 2028, on every run | `real_bug` | no (the fix is a code decision) |
+| Discount | `test` › Run the discount tests | `discounted_cents` subtracts the percentage as cents: 1990 instead of 1800, on every run | `real_bug` | no (the fix is a code decision) |
+| Shipping | `test` › Run the shipping tests | `shipping_cents` ships for free only above 50 euros, not from 50 euros: 490 instead of 0, on every run | `real_bug` | no (the fix is a code decision) |
 | Fixed | `test` › Run the flush tests | Was flaky like the timing race until the pull request "Wait for the flush instead of sleeping" was merged | `fixed` | no: already fixed |
 | Configuration | `label` › Mark the repository as checked | `gh label create` needs `issues: write`, the workflow grants only `contents: read`: HTTP 403 on every run | `configuration` | yes, with a `.github/` warning |
 

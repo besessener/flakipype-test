@@ -6,7 +6,7 @@ name: Rerun once
 # The watched workflows never run on pull requests, and this one checks out no code.
 on: # zizmor: ignore[dangerous-triggers]
   workflow_run:
-    workflows: [Timing race, Random order, Network, Real bug, Fixed, Configuration]
+    workflows: [Timing race, Random order, Network, Real bug, Fixed, Configuration, Discount, Shipping]
     types: [completed]
 
 permissions: {}

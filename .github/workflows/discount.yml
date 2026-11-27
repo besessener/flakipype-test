@@ -1,0 +1,28 @@
+name: Discount
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "5,35 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the discount tests
+        run: |
+          code=0
+          python3 -m unittest -v tests.test_discount || code=$?
+          echo "$BUILD_NOTICE"
+          exit $code
+        env:
+          BUILD_NOTICE: ${{ vars.BUILD_NOTICE }}
